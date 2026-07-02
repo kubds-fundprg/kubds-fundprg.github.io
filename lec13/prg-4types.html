@@ -148,7 +148,7 @@
     var ang=[-Math.PI/2,0,Math.PI/2,Math.PI];
     var order=['p1','p2','p3','p4'];
     function pt(f,a){return [cx+R*f*Math.cos(a), cy+R*f*Math.sin(a)];}
-    var s='<svg viewBox="0 0 300 316" width="100%" style="max-width:330px;display:block;margin:6px auto 0;" role="img" aria-label="4つの力のレーダーチャート">';
+    var s='<svg viewBox="-75 0 450 316" width="100%" style="max-width:480px;display:block;margin:6px auto 0;" role="img" aria-label="4つの力のレーダーチャート">';
     [0.34,0.67,1].forEach(function(f){
       var p=ang.map(function(a){return pt(f,a).join(',');}).join(' ');
       s+='<polygon points="'+p+'" fill="none" stroke="#DCE4EC" stroke-width="1"/>';
