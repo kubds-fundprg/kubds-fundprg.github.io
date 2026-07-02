@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プログラミング基礎 ― つまずき対処タイプ診断</title>
+<style>
+  :root{
+    --navy:#16243D; --teal:#2A9D8F; --tealmid:#1D9E75; --teal-lt:#E1F5EE;
+    --ink:#1F2937; --mute:#5B6B7F; --card:#FFFFFF; --bg:#F3F6F9;
+    --tint:#EAF1F4; --gold:#E9B949; --border:#E2E8EE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:24px 18px 40px; min-height:100vh; display:flex; flex-direction:column;}
+  .head{display:flex; align-items:center; gap:8px; color:var(--mute); font-size:12px; letter-spacing:1px; margin-bottom:20px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+  .stage{flex:1; display:flex; flex-direction:column; justify-content:center;}
+  h1{font-size:24px; font-weight:700; margin:0 0 8px; color:var(--navy);}
+  p.lead{color:var(--mute); margin:0 0 24px;}
+  .center{text-align:center;}
+  .badge-circle{display:inline-flex; align-items:center; justify-content:center; width:60px;height:60px;border-radius:50%;background:var(--teal-lt); color:var(--teal); margin-bottom:14px;}
+  .btn{font-family:inherit; cursor:pointer; border-radius:10px; font-size:15px; transition:all .12s;}
+  .btn-primary{padding:13px 28px; border:none; background:var(--teal); color:#fff; font-weight:700; box-shadow:0 4px 12px rgba(42,157,143,.28);}
+  .btn-primary:active{transform:scale(.98);}
+  .btn-ghost{padding:9px 18px; border:1px solid var(--border); background:#fff; color:var(--ink);}
+  .steplabel{font-size:13px; color:var(--mute); margin-bottom:10px; display:flex; align-items:center; gap:6px;}
+  .qcard{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px 22px; margin-bottom:20px; min-height:92px; display:flex; align-items:center; box-shadow:0 6px 18px rgba(22,36,61,.06);}
+  .qcard p{margin:0; font-size:19px; font-weight:600; line-height:1.55; color:var(--navy);}
+  .choices{display:flex; flex-direction:column; gap:12px;}
+  .choice{display:flex; align-items:center; gap:12px; padding:16px 18px; border:1px solid var(--border); background:#fff; border-radius:14px; font-size:16px; font-weight:500; color:var(--ink); text-align:left; cursor:pointer; font-family:inherit;}
+  .choice:active{transform:scale(.99);}
+  .choice .arw{margin-left:auto; color:var(--teal); flex:none;}
+  .choice .num{flex:none; width:26px;height:26px;border-radius:50%;background:var(--teal-lt);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .back{margin-top:18px; text-align:center;}
+  .back button{border:none; background:none; color:var(--mute); font-size:13px; cursor:pointer; font-family:inherit;}
+  .rtop{text-align:center;}
+  .rlabel{font-size:13px; color:var(--mute); margin-bottom:10px;}
+  .typerow{display:flex; align-items:center; gap:14px; justify-content:center;}
+  .typename{font-size:24px; font-weight:700; color:var(--navy);}
+  .typesub{font-size:13px; color:var(--teal); font-weight:600;}
+  .rdesc{color:var(--mute); margin:14px 4px 4px; text-align:center;}
+  .rx{background:var(--navy); color:#fff; border-radius:14px; padding:18px 20px; margin-top:18px;}
+  .rx .k{font-size:13px; color:var(--teal-lt); margin-bottom:6px;}
+  .rx .v{font-size:17px; font-weight:500; line-height:1.6;}
+  .share{text-align:center; color:var(--mute); font-size:13px; margin-top:16px;}
+  .again{text-align:center; margin-top:14px;}
+  .foot{margin-top:26px; text-align:center; color:#9AA8B8; font-size:11px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><span class="dot"></span>プログラミング基礎 ／ ビジネスデータサイエンス学部</div>
+  <div class="stage" id="stage"></div>
+  <div class="foot">つまずき対処タイプ診断 ・ あなたの回答は端末内だけで処理され、どこにも送信されません。</div>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function iSearch(){return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>';}
+  function iWrench(){return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a5 5 0 0 1-6.5 6.5L4 14l-1 5 5-1 4.5-4.5A5 5 0 0 1 21 7l-3 3-3-1-1-3 3-3z"/></svg>';}
+  function iUsers(){return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6"/><path d="M17.5 14.5A5.5 5.5 0 0 1 21 20"/></svg>';}
+  function iBolt(){return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';}
+  function iUser(){return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>';}
+  var arw='<svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  var nodes={
+    start:{q:'コードが動かない！ さあ、最初の一手は？',
+      c:[{t:'まず自分で"原因"を探しにいく',to:'n1'},{t:'人に頼る／つい手が止まる',to:'n2'}]},
+    n1:{q:'原因が分かったら、"なぜそうなったか"まで言葉にできる？',
+      c:[{t:'なぜかを説明できる',to:'r_detective'},{t:'直せるけど、説明は苦手',to:'r_hands'}]},
+    n2:{q:'そのとき、仲間やTA・先生に「聞き」にいく？',
+      c:[{t:'聞きにいく',to:'n3'},{t:'つい、ひとりで抱え込む',to:'r_alone'}]},
+    n3:{q:'聞く前に、"どこが分からないか"を自分の言葉で整理する？',
+      c:[{t:'整理してから聞く',to:'r_smart'},{t:'とりあえず聞いてみる',to:'r_quick'}]}
+  };
+  var results={
+    r_detective:{name:'名探偵タイプ',power:'検証・修正力 ＋ 説明責任',icon:iSearch,
+      desc:'詰まっても原因を突き止め、「なぜそうなったか」まで言葉にできる。いちばん伸びる姿勢です。',
+      rx:'その力を、次は"班の誰かに教える"側で使ってみよう。教えると理解が固まる。'},
+    r_hands:{name:'手が先に動くタイプ',power:'検証・修正力',icon:iWrench,
+      desc:'自分で手を動かして直せるのが強み。あとは「なぜ直ったか」を言葉にできれば無敵です。',
+      rx:'直せたら"なぜ直ったか"を一言メモしよう。次の詰まりで必ず活きる。'},
+    r_smart:{name:'頼り上手タイプ',power:'質問する ＋ チームで取り組む力',icon:iUsers,
+      desc:'どこが分からないかを整理して聞ける。これは実は、とても高度なスキルです。',
+      rx:'次は"答える側"に回ってみよう。教えることで、あなた自身の理解が深まる。'},
+    r_quick:{name:'まず動くタイプ',power:'質問する',icon:iBolt,
+      desc:'詰まったらすぐ動ける行動力が強み。あとは"聞き方"を少し磨くだけです。',
+      rx:'聞く前に「どこまで分かって、どこで詰まったか」を一文にしてみよう。'},
+    r_alone:{name:'ひとりで頑張るタイプ',power:'伸びしろ：チームで取り組む力',icon:iUser,
+      desc:'自分で向き合う粘り強さがある一方、抱え込むと時間を失いがちです。',
+      rx:'詰まって5分動かなければ、班に一度、声に出して聞いてみよう。'}
+  };
+
+  var hist=[];
+  function start(){hist=[];render('start');}
+
+  function render(id){
+    if(results[id]){return showResult(id);}
+    var n=nodes[id];
+    var h='<div>'
+    +'<div class="steplabel"><span class="dot"></span>つまずいたとき、あなたは…</div>'
+    +'<div class="qcard"><p>'+n.q+'</p></div>'
+    +'<div class="choices">';
+    for(var i=0;i<n.c.length;i++){
+      h+='<button class="choice" data-to="'+n.c[i].to+'"><span class="num">'+(i+1)+'</span>'+n.c[i].t+arw+'</button>';
+    }
+    h+='</div>';
+    if(hist.length>0){h+='<div class="back"><button id="back">← 一つ戻る</button></div>';}
+    h+='</div>';
+    stage.innerHTML=h;
+    var btns=stage.querySelectorAll('.choice');
+    for(var j=0;j<btns.length;j++){
+      btns[j].onclick=function(){hist.push(id);render(this.getAttribute('data-to'));};
+    }
+    var b=document.getElementById('back');
+    if(b)b.onclick=function(){var p=hist.pop();render(p);};
+  }
+
+  function showResult(id){
+    var r=results[id];
+    var h='<div>'
+    +'<div class="rtop"><div class="rlabel">あなたの つまずき対処タイプ</div>'
+    +'<div class="typerow"><div class="badge-circle" style="margin:0;width:52px;height:52px;">'+r.icon()+'</div>'
+    +'<div style="text-align:left;"><div class="typename">'+r.name+'</div><div class="typesub">'+r.power+'</div></div></div>'
+    +'<p class="rdesc">'+r.desc+'</p></div>'
+    +'<div class="rx"><div class="k">残り2回の処方箋</div><div class="v">'+r.rx+'</div></div>'
+    +'<div class="share">どのタイプにも強みがあります。班のメンバーと見せ合って、お互いの動き方を知ろう。</div>'
+    +'<div class="again"><button class="btn btn-ghost" id="again">もう一度診断する</button></div>'
+    +'</div>';
+    stage.innerHTML=h;
+    document.getElementById('again').onclick=start;
+  }
+
+  function intro(){
+    stage.innerHTML=
+    '<div class="center">'
+    +'<div class="badge-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6m0 0-3-3m3 3 3-3"/><circle cx="12" cy="16" r="5"/><path d="M12 14v2l1.5 1"/></svg></div>'
+    +'<h1>つまずき対処タイプ診断</h1>'
+    +'<p class="lead">コードが動かない、詰まった…そんなとき、あなたはどう動く？<br>いくつかの問いに答えると、あなたの「つまずき対処タイプ」と、残り2回の処方箋が分かります。所要 約30秒。</p>'
+    +'<button class="btn btn-primary" id="go">診断をはじめる</button>'
+    +'</div>';
+    document.getElementById('go').onclick=start;
+  }
+
+  intro();
+})();
+</script>
+</body>
+</html>

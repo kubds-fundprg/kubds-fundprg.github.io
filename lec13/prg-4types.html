@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プログラミング基礎 ― 4つの力 自己診断</title>
+<style>
+  :root{
+    --navy:#16243D; --navy2:#1E3352; --teal:#2A9D8F; --tealmid:#1D9E75;
+    --teal-lt:#E1F5EE; --ink:#1F2937; --mute:#5B6B7F; --card:#FFFFFF;
+    --bg:#F3F6F9; --tint:#EAF1F4; --gold:#E9B949; --border:#E2E8EE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:24px 18px 40px; min-height:100vh; display:flex; flex-direction:column;}
+  .head{display:flex; align-items:center; gap:8px; color:var(--mute); font-size:12px; letter-spacing:1px; margin-bottom:20px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+  .stage{flex:1; display:flex; flex-direction:column; justify-content:center;}
+  h1{font-size:24px; font-weight:700; margin:0 0 8px; color:var(--navy);}
+  p.lead{color:var(--mute); margin:0 0 24px;}
+  .center{text-align:center;}
+  .badge-circle{display:inline-flex; align-items:center; justify-content:center; width:60px;height:60px;border-radius:50%;background:var(--teal-lt); color:var(--teal); margin-bottom:14px;}
+  .btn{font-family:inherit; cursor:pointer; border-radius:10px; font-size:15px; transition:all .12s;}
+  .btn-primary{padding:13px 28px; border:none; background:var(--teal); color:#fff; font-weight:700; box-shadow:0 4px 12px rgba(42,157,143,.28);}
+  .btn-primary:active{transform:scale(.98);}
+  .btn-ghost{padding:9px 18px; border:1px solid var(--border); background:#fff; color:var(--ink);}
+  .prog-top{display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--mute); margin-bottom:8px;}
+  .prog{height:7px; border-radius:99px; background:#E3E9EF; overflow:hidden; margin-bottom:26px;}
+  .prog>i{display:block; height:100%; background:var(--tealmid); transition:width .3s;}
+  .qcard{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px 22px; margin-bottom:18px; min-height:96px; display:flex; align-items:center; box-shadow:0 6px 18px rgba(22,36,61,.06);}
+  .qcard p{margin:0; font-size:18px; font-weight:500; line-height:1.6; color:var(--navy);}
+  .opts{display:flex; gap:10px;}
+  .opt{flex:1; padding:16px 6px; border:1px solid var(--border); background:#fff; border-radius:12px; font-size:14px; font-weight:500; color:var(--ink); text-align:center;}
+  .opt:active{transform:scale(.98);}
+  .opt.sel{background:var(--teal-lt); border-color:var(--teal); color:var(--teal);}
+  .back{margin-top:16px; text-align:center;}
+  .back button{border:none; background:none; color:var(--mute); font-size:13px; cursor:pointer; font-family:inherit;}
+  /* result */
+  .rtop{text-align:center; margin-bottom:2px;}
+  .rlabel{font-size:13px; color:var(--mute); margin-bottom:8px;}
+  .typerow{display:flex; align-items:center; gap:14px; justify-content:center;}
+  .typename{font-size:24px; font-weight:700; color:var(--navy);}
+  .typesub{font-size:13px; color:var(--mute);}
+  .rdesc{text-align:center; color:var(--mute); margin:8px 0 8px;}
+  .cards2{display:flex; gap:12px; margin:16px 0 4px; flex-wrap:wrap;}
+  .mini{flex:1; min-width:180px; border-radius:14px; padding:14px 16px;}
+  .mini .k{font-size:12px; margin-bottom:4px;}
+  .mini .v{font-size:16px; font-weight:700;}
+  .mini.strong{background:var(--teal-lt);} .mini.strong .k,.mini.strong .v{color:var(--teal);}
+  .mini.grow{background:var(--tint);} .mini.grow .k{color:var(--mute);} .mini.grow .v{color:var(--navy);}
+  .rx{background:var(--navy); color:#fff; border-radius:14px; padding:18px 20px; margin-top:14px;}
+  .rx .k{font-size:13px; color:var(--teal-lt); margin-bottom:6px;}
+  .rx .v{font-size:17px; font-weight:500; line-height:1.6;}
+  .share{text-align:center; color:var(--mute); font-size:13px; margin-top:16px;}
+  .again{text-align:center; margin-top:14px;}
+  .foot{margin-top:26px; text-align:center; color:#9AA8B8; font-size:11px;}
+  svg text{font-family:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><span class="dot"></span>プログラミング基礎 ／ ビジネスデータサイエンス学部</div>
+  <div class="stage" id="stage"></div>
+  <div class="foot">4つの力 自己診断 ・ あなたの回答は端末内だけで処理され、どこにも送信されません。</div>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var TEAL='#2A9D8F', TEALMID='#1D9E75';
+  var powers=[
+    {key:'p1',name:'分解と順序化',type:'設計者タイプ',desc:'目的を小さく分け、手順に組み立てるのが得意。',icon:iSquares},
+    {key:'p2',name:'検証・修正力',type:'探偵タイプ',desc:'結果を疑い、原因を突き止めて直すのが得意。',icon:iSearch},
+    {key:'p3',name:'説明責任',type:'翻訳者タイプ',desc:'なぜそうしたかを、自分の言葉で語れるのが強み。',icon:iChat},
+    {key:'p4',name:'チームで取り組む力',type:'まとめ役タイプ',desc:'仲間と教え合い、考えを共有して進めるのが強み。',icon:iUsers}
+  ];
+  var rx={
+    p1:'解く前に、やる手順を箇条書きで書き出してみよう。',
+    p2:'答えが出ても「本当に合ってる？」と一度疑って確かめよう。',
+    p3:'コード1行の意味を、隣の人に説明してみよう。',
+    p4:'分からない所を、班で一度、声に出して聞いてみよう。'
+  };
+  var qs=[
+    {p:'p1',t:'問題は、まず小さく分けてから手をつけている'},
+    {p:'p2',t:'エラーや結果が出たら、本当に正しいか自分で確かめている'},
+    {p:'p3',t:'なぜその手順にしたのか、人に説明できる'},
+    {p:'p4',t:'分からないとき、仲間に聞いたり教え合ったりしている'},
+    {p:'p1',t:'コードを書く前に、やることの順番を頭で組み立てている'},
+    {p:'p2',t:'間違えたときは、原因を突き止めてから直している'},
+    {p:'p3',t:'使っているコードの意味を、自分の言葉で言える'},
+    {p:'p4',t:'自分の考えを言葉にして、班で共有している'}
+  ];
+  var opts=[{l:'よくやっている',v:3},{l:'ときどき',v:2},{l:'あまり',v:1}];
+  var idx=0, ans=[];
+  function pget(k){for(var i=0;i<powers.length;i++){if(powers[i].key===k)return powers[i];}}
+
+  function iSquares(){return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';}
+  function iSearch(){return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>';}
+  function iChat(){return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg>';}
+  function iUsers(){return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6"/><path d="M17.5 14.5A5.5 5.5 0 0 1 21 20"/></svg>';}
+
+  function start(){
+    stage.innerHTML=
+    '<div class="center">'
+    +'<div class="badge-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>'
+    +'<h1>4つの力 自己診断</h1>'
+    +'<p class="lead">8つの問いに答えると、あなたの「4つの力」のバランスと強みタイプ、そして残り2回でやるとよいことが分かります。<br>所要 約1分。</p>'
+    +'<button class="btn btn-primary" id="go">診断をはじめる</button>'
+    +'</div>';
+    document.getElementById('go').onclick=function(){idx=0;ans=[];question();};
+  }
+
+  function question(){
+    var q=qs[idx];
+    var pct=Math.round(idx/qs.length*100);
+    var prev=ans[idx];
+    var h='<div>'
+    +'<div class="prog-top"><span>Q'+(idx+1)+' / '+qs.length+'</span><span>'+pget(q.p).name+'</span></div>'
+    +'<div class="prog"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="qcard"><p>'+q.t+'</p></div>'
+    +'<div class="opts">';
+    for(var i=0;i<opts.length;i++){
+      var sel=prev&&prev.v===opts[i].v?' sel':'';
+      h+='<button class="opt'+sel+'" data-v="'+opts[i].v+'">'+opts[i].l+'</button>';
+    }
+    h+='</div>';
+    if(idx>0){h+='<div class="back"><button id="back">← 前の問いに戻る</button></div>';}
+    h+='</div>';
+    stage.innerHTML=h;
+    var btns=stage.querySelectorAll('.opt');
+    for(var j=0;j<btns.length;j++){
+      btns[j].onclick=function(){
+        ans[idx]={p:qs[idx].p,v:parseInt(this.getAttribute('data-v'),10)};
+        idx++;
+        if(idx>=qs.length){result();}else{question();}
+      };
+    }
+    var b=document.getElementById('back');
+    if(b)b.onclick=function(){idx--;question();};
+  }
+
+  function radar(sc){
+    var cx=150,cy=150,R=98;
+    var ang=[-Math.PI/2,0,Math.PI/2,Math.PI];
+    var order=['p1','p2','p3','p4'];
+    function pt(f,a){return [cx+R*f*Math.cos(a), cy+R*f*Math.sin(a)];}
+    var s='<svg viewBox="0 0 300 316" width="100%" style="max-width:330px;display:block;margin:6px auto 0;" role="img" aria-label="4つの力のレーダーチャート">';
+    [0.34,0.67,1].forEach(function(f){
+      var p=ang.map(function(a){return pt(f,a).join(',');}).join(' ');
+      s+='<polygon points="'+p+'" fill="none" stroke="#DCE4EC" stroke-width="1"/>';
+    });
+    ang.forEach(function(a){var e=pt(1,a);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#DCE4EC" stroke-width="1"/>';});
+    function frac(k){var f=(sc[k]-2)/4; return f<0.07?0.07:f;}
+    var dp=order.map(function(k,i){return pt(frac(k),ang[i]).join(',');}).join(' ');
+    s+='<polygon points="'+dp+'" fill="'+TEALMID+'" fill-opacity="0.26" stroke="'+TEAL+'" stroke-width="2.5"/>';
+    order.forEach(function(k,i){var p=pt(frac(k),ang[i]);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="'+TEAL+'"/>';});
+    var lb=['分解と順序化','検証・修正力','説明責任','チームで取り組む力'];
+    var lp=[[cx,cy-R-12],[cx+R+4,cy+4],[cx,cy+R+24],[cx-R-4,cy+4]];
+    var an=['middle','start','middle','end'];
+    lb.forEach(function(t,i){s+='<text x="'+lp[i][0]+'" y="'+lp[i][1]+'" text-anchor="'+an[i]+'" font-size="12.5" font-weight="600" fill="#16243D">'+t+'</text>';});
+    s+='</svg>';
+    return s;
+  }
+
+  function result(){
+    var sc={p1:0,p2:0,p3:0,p4:0};
+    ans.forEach(function(a){sc[a.p]+=a.v;});
+    var keys=['p1','p2','p3','p4'], hi=keys[0], lo=keys[0];
+    keys.forEach(function(k){if(sc[k]>sc[hi])hi=k;if(sc[k]<sc[lo])lo=k;});
+    var top=pget(hi);
+    var h='<div>'
+    +'<div class="rtop"><div class="rlabel">あなたの強みタイプ</div>'
+    +'<div class="typerow"><div class="badge-circle" style="margin:0;width:52px;height:52px;">'+top.icon()+'</div>'
+    +'<div style="text-align:left;"><div class="typename">'+top.type+'</div><div class="typesub">得意な力：'+top.name+'</div></div></div>'
+    +'<p class="rdesc">'+top.desc+'</p></div>'
+    +radar(sc)
+    +'<div class="cards2">'
+    +'<div class="mini strong"><div class="k">★ いちばんの強み</div><div class="v">'+pget(hi).name+'</div></div>'
+    +'<div class="mini grow"><div class="k">↗ いちばんの伸びしろ</div><div class="v">'+pget(lo).name+'</div></div>'
+    +'</div>'
+    +'<div class="rx"><div class="k">残り2回の処方箋（'+pget(lo).name+'）</div><div class="v">'+rx[lo]+'</div></div>'
+    +'<div class="share">結果を班のメンバーと見せ合ってみよう。お互いの強みが、チームの力になります。</div>'
+    +'<div class="again"><button class="btn btn-ghost" id="again">もう一度診断する</button></div>'
+    +'</div>';
+    stage.innerHTML=h;
+    document.getElementById('again').onclick=start;
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
